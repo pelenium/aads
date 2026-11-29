@@ -2,32 +2,27 @@
 #include <iostream>
 #include <string>
 
-using std::cin;
-using std::cout;
-using std::deque;
-using std::string;
-
 int main() {
   int n;
-  cin >> n;
+  std::cin >> n;
 
-  deque<int> l;
-  deque<int> r;
+  std::deque<int> l;
+  std::deque<int> r;
 
   for (int i = 0; i < n; i++) {
-    string s;
-    cin >> s;
+    std::string s;
+    std::cin >> s;
 
     if (s == "+") {
       int x;
-      cin >> x;
+      std::cin >> x;
       r.push_back(x);
     } else if (s == "*") {
       int x;
-      cin >> x;
+      std::cin >> x;
       l.push_back(x);
     } else if (s == "-") {
-      cout << l.front() << '\n';
+      std::cout << l.front() << '\n';
       l.pop_front();
     }
 

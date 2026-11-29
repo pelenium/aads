@@ -2,15 +2,10 @@
 #include <string>
 #include <vector>
 
-using std::cin;
-using std::cout;
-using std::string;
-using std::vector;
-
 struct Heap {
-  vector<long long> elements;
-  vector<int> ids;
-  vector<int> pos;
+  std::vector<long long> elements;
+  std::vector<int> ids;
+  std::vector<int> pos;
 
   void Swap(int i, int j) {
     long long x = elements[i];
@@ -39,7 +34,7 @@ struct Heap {
   }
 
   void SiftDown(int i) {
-    int n = (int)elements.size();
+    int n = static_cast<int>(elements.size());
 
     while (2 * i + 1 < n) {
       int child = 2 * i + 1;
@@ -60,14 +55,14 @@ struct Heap {
   void Insert(long long x, int id) {
     elements.push_back(x);
     ids.push_back(id);
-    pos[id] = (int)elements.size() - 1;
-    SiftUp((int)elements.size() - 1);
+    pos[id] = static_cast<int>(elements.size()) - 1;
+    SiftUp(static_cast<int>(elements.size()) - 1);
   }
 
   long long GetMin() const { return elements[0]; }
 
   void ExtractMin() {
-    int last = (int)elements.size() - 1;
+    int last = static_cast<int>(elements.size()) - 1;
     Swap(0, last);
 
     pos[ids[last]] = -1;
@@ -89,29 +84,29 @@ struct Heap {
 
 int main() {
   std::ios::sync_with_stdio(false);
-  cin.tie(nullptr);
+  std::cin.tie(nullptr);
   int q;
-  cin >> q;
+  std::cin >> q;
 
   Heap h;
   h.pos.resize(q + 1, -1);
 
   for (int i = 1; i <= q; i++) {
-    string s;
-    cin >> s;
+    std::string s;
+    std::cin >> s;
 
     if (s == "insert") {
       long long x;
-      cin >> x;
+      std::cin >> x;
       h.Insert(x, i);
     } else if (s == "getMin") {
-      cout << h.GetMin() << '\n';
+      std::cout << h.GetMin() << '\n';
     } else if (s == "extractMin") {
       h.ExtractMin();
     } else if (s == "decreaseKey") {
       int id;
       long long delta;
-      cin >> id >> delta;
+      std::cin >> id >> delta;
       h.DecreaseKey(id, delta);
     }
   }

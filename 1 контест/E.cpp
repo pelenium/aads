@@ -1,15 +1,12 @@
 #include <iostream>
 #include <vector>
 
-using std::cin;
-using std::cout;
-
 int main() {
   std::ios::sync_with_stdio(false);
-  cin.tie(nullptr);
+  std::std::cin.tie(nullptr);
 
   int n;
-  cin >> n;
+  std::cin >> n;
 
   std::vector<long long> a;
   std::vector<long long> b;
@@ -17,12 +14,12 @@ int main() {
 
   for (int i = 0; i < n; ++i) {
     long long ai;
-    cin >> ai;
+    std::cin >> ai;
     a.push_back(ai);
   }
   for (int i = 0; i < n; ++i) {
     long long bi;
-    cin >> bi;
+    std::cin >> bi;
     b.push_back(bi);
   }
 
@@ -31,11 +28,11 @@ int main() {
   }
 
   int q;
-  cin >> q;
+  std::cin >> q;
 
-  while (q > 0) {
+  for (int i = 0; i < q; i++) {
     long long x;
-    cin >> x;
+    std::cin >> x;
 
     long long target = -x;
 
@@ -64,7 +61,7 @@ int main() {
       ans = i1;
     }
 
-    cout << ans + 1 << '\n';
+    std::cout << ans + 1 << '\n';
 
     q--;
   }

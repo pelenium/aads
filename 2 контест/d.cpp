@@ -2,10 +2,6 @@
 #include <iostream>
 #include <vector>
 
-using std::cin;
-using std::cout;
-using std::vector;
-
 const int c64 = 64;
 const int c8 = 8;
 const int c256 = 256;
@@ -13,16 +9,16 @@ const int c255 = 255;
 
 int main() {
   int n;
-  cin >> n;
+  std::cin >> n;
 
-  vector<uint64_t> a(n);
-  vector<uint64_t> b(n);
+  std::vector<uint64_t> a(n);
+  std::vector<uint64_t> b(n);
   for (int i = 0; i < n; ++i) {
-    cin >> a[i];
+    std::cin >> a[i];
   }
 
   for (int s = 0; s < c64; s += c8) {
-    vector<int> cnt(c256, 0);
+    std::vector<int> cnt(c256, 0);
 
     for (int i = 0; i < n; ++i) {
       int d = (a[i] >> s) & c255;
@@ -42,7 +38,7 @@ int main() {
   }
 
   for (int i = 0; i < n; ++i) {
-    cout << a[i] << ' ';
+    std::cout << a[i] << ' ';
   }
-  cout << '\n';
+  std::cout << '\n';
 }

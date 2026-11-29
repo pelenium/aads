@@ -2,21 +2,17 @@
 #include <random>
 #include <vector>
 
-using std::cin;
-using std::cout;
-using std::vector;
-
 const int c123 = 123;
 const int c45 = 45;
 const int c1e7 = 1e7;
 const int c4321 = 4321;
 
-vector<vector<int>> Partition(vector<int>& a, int pivot) {
-  vector<int> a1;
-  vector<int> a2;
-  vector<int> a3;
+std::vector<std::vector<int>> Partition(std::vector<int>& a, int pivot) {
+  std::vector<int> a1;
+  std::vector<int> a2;
+  std::vector<int> a3;
 
-  for (int i = 0; i < (int)a.size(); i++) {
+  for (size_t i = 0; i < a.size(); i++) {
     if (a[i] < pivot) {
       a1.push_back(a[i]);
     }
@@ -28,10 +24,10 @@ vector<vector<int>> Partition(vector<int>& a, int pivot) {
     }
   }
 
-  return vector<vector<int>>{a1, a2, a3};
+  return std::vector<std::vector<int>>{a1, a2, a3};
 }
 
-int QuickSelect(vector<int>& a, int k) {
+int QuickSelect(std::vector<int>& a, int k) {
   int n = a.size();
   if (n == 1) {
     return a[0];
@@ -40,10 +36,10 @@ int QuickSelect(vector<int>& a, int k) {
   std::mt19937 gen(rd());
   std::uniform_int_distribution<int> distrib(0, n - 1);
   int pivot = distrib(gen);
-  vector<vector<int>> splitted = Partition(a, a[pivot]);
+  std::vector<std::vector<int>> splitted = Partition(a, a[pivot]);
 
-  int a1_size = (int)splitted[0].size();
-  int a2_size = (int)splitted[1].size();
+  size_t a1_size = splitted[0].size();
+  size_t a2_size = splitted[1].size();
 
   if (k <= a1_size) {
     return QuickSelect(splitted[0], k);
@@ -60,8 +56,8 @@ int main() {
   int k;
   int a0;
   int a1;
-  cin >> n >> k >> a0 >> a1;
-  vector<int> a;
+  std::cin >> n >> k >> a0 >> a1;
+  std::vector<int> a;
   a.push_back(a0);
   a.push_back(a1);
   for (int i = 2; i < n; i++) {
@@ -69,6 +65,6 @@ int main() {
     a.push_back(ai);
   }
   int res = QuickSelect(a, k);
-  cout << res;
-  cout << '\n';
+  std::cout << res;
+  std::cout << '\n';
 }
